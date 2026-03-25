@@ -33,3 +33,9 @@ export function shuffleArray<T>(array: T[]): T[] {
   }
   return shuffled;
 }
+
+const LETTER_TO_INDEX: Record<string, number> = { A: 0, B: 1, C: 2, D: 3 };
+
+export function letterToIndex(letter: string): number {
+  return LETTER_TO_INDEX[letter.toUpperCase()] ?? 0;
+}

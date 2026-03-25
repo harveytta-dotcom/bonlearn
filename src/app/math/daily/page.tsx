@@ -6,7 +6,7 @@ import ExerciseWrapper from '@/components/exercises/ExerciseWrapper';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import { Question } from '@/types/questions';
-import { selectQuestions } from '@/lib/questionSelector';
+import { selectQuestions, letterToIndex } from '@/lib/questionSelector';
 import { useProgress } from '@/hooks/useProgress';
 
 export default function MathDailyPage() {
@@ -76,7 +76,7 @@ export default function MathDailyPage() {
     id: q.id,
     question: q.question,
     options: q.options || [],
-    correctAnswer: q.options ? q.options.indexOf(q.correctAnswer as string) : 0,
+    correctAnswer: letterToIndex(q.correctAnswer as string),
     explanation: q.explanation,
     difficulty: q.difficulty,
     hint: q.hint,

@@ -6,7 +6,7 @@ import ExerciseWrapper from '@/components/exercises/ExerciseWrapper';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import { Question } from '@/types/questions';
-import { selectQuestions } from '@/lib/questionSelector';
+import { selectQuestions, letterToIndex } from '@/lib/questionSelector';
 
 const contestInfo: Record<string, { name: string; icon: string; timePerQ: number; description: string }> = {
   imas: { name: 'IMAS', icon: '🏅', timePerQ: 120, description: 'Kỳ thi Toán quốc tế IMAS - 25 câu/90 phút' },
@@ -70,7 +70,7 @@ export default function ContestPage({ params }: { params: Promise<{ type: string
     id: q.id,
     question: q.question,
     options: q.options || [],
-    correctAnswer: q.options ? q.options.indexOf(q.correctAnswer as string) : 0,
+    correctAnswer: letterToIndex(q.correctAnswer as string),
     explanation: q.explanation,
     difficulty: q.difficulty,
     hint: q.hint,

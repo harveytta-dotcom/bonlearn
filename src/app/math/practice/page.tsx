@@ -7,7 +7,7 @@ import ExerciseWrapper from '@/components/exercises/ExerciseWrapper';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import { Question } from '@/types/questions';
-import { selectQuestions } from '@/lib/questionSelector';
+import { selectQuestions, letterToIndex } from '@/lib/questionSelector';
 
 function MathPracticeContent() {
   const searchParams = useSearchParams();
@@ -105,7 +105,7 @@ function MathPracticeContent() {
     id: q.id,
     question: q.question,
     options: q.options || [],
-    correctAnswer: q.options ? q.options.indexOf(q.correctAnswer as string) : 0,
+    correctAnswer: letterToIndex(q.correctAnswer as string),
     explanation: q.explanation,
     difficulty: q.difficulty,
     hint: q.hint,
